@@ -6,70 +6,64 @@
 <title>لوحة التحكم | دار الأناقة</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,Arial}
-body{background:#f3efe7;color:#2b2118;line-height:1.7;padding:20px 14px}
-.wrap{max-width:520px;margin:auto}
-h1{text-align:center;font-size:25px;margin-bottom:4px}
-.sub{text-align:center;color:#8a7760;margin-bottom:20px;font-size:14px}
-.box{background:#fff;border:1px solid #e6dcc8;border-radius:18px;padding:20px;margin-bottom:18px}
-.box h2{font-size:18px;margin-bottom:12px;color:#a97c50}
-label{display:block;font-size:14px;font-weight:bold;margin-top:12px}
-input,select{width:100%;padding:13px;margin-top:6px;border-radius:11px;border:1px solid #d8c9ae;background:#fbf8f1;font-size:16px}
-#preview{width:100%;height:190px;object-fit:cover;border-radius:13px;margin-top:12px;display:none}
-.btn{width:100%;border:0;padding:15px;border-radius:12px;font-weight:bold;font-size:16px;margin-top:18px;cursor:pointer}
-.save{background:#2b2118;color:#fff}
-.cancel{background:#f3efe7;color:#8a7760;margin-top:10px;display:none}
-.reset{background:#fff;color:#b54434;border:1px solid #b54434}
-.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f0e7d6}
-.item img{width:58px;height:58px;object-fit:cover;border-radius:11px}
-.item .info{flex:1}.item .info b{display:block;font-size:15px}
-.item .info span{color:#a97c50;font-size:14px}
-.act{display:flex;flex-direction:column;gap:7px}
-.act button{border:0;padding:8px 14px;border-radius:9px;cursor:pointer;font-weight:bold}
-.edit{background:#f3efe7}.del{background:#fdecea;color:#b54434}
-a.site{display:block;text-align:center;background:#a97c50;color:#fff;text-decoration:none;padding:15px;border-radius:12px;font-weight:bold;margin-bottom:18px}
-#lock{text-align:center;padding-top:70px}
+body{background:#f3efe7;color:#2b2118;padding:20px}
+.wrap{max-width:760px;margin:auto}
+h1{text-align:center;margin:20px 0}
+.card{background:#fff;border:1px solid #e6dcc8;border-radius:18px;padding:22px;margin-bottom:20px}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #d8c9ae;border-radius:11px;background:#fff;font-size:16px}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#2b2118;color:#fff;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px}
+.gold{background:#a97c50}
+.item{display:flex;gap:14px;align-items:center;border-bottom:1px solid #eee3d0;padding:14px 0}
+.item img{width:70px;height:80px;object-fit:cover;border-radius:12px}
+.item div{flex:1}
+.item button{width:auto;padding:9px 16px;background:#b54434;margin:0}
+#panel{display:none}
+#preview{width:100%;max-height:240px;object-fit:cover;border-radius:14px;display:none;margin:10px 0}
+.msg{text-align:center;color:#8a7760;margin-top:10px}
+a{color:#a97c50}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div id="lock">
-<h1>🔐 لوحة التحكم</h1>
-<p class="sub">دخل كلمة السر</p>
-<div class="box">
-<input id="pass" type="password" placeholder="كلمة السر">
-<button class="btn save" onclick="login()">دخول</button>
-</div>
-</div>
-
-<div id="panel" style="display:none">
 <h1>⚙️ لوحة تحكم دار الأناقة</h1>
-<p class="sub">ضيف وعدل وامسح منتجاتك بنفسك</p>
-<a class="site" href="index.html">👀 شوف الموقع</a>
 
-<div class="box">
-<h2 id="formTitle">➕ إضافة منتج جديد</h2>
-<label>اسم المنتج</label><input id="pname" placeholder="مثال: فستان صيفي">
-<label>القسم</label>
-<select id="pcat"><option value="women">👗 حريمي</option>
-<option value="men">👕 رجالي</option><option value="jeans">👖 جينز</option></select>
-<label>السعر بالجنيه</label><input id="pprice" type="number" placeholder="مثال: 850">
-<label>السعر قبل الخصم (اختياري)</label><input id="pold" type="number" placeholder="سيبه فاضي لو مفيش خصم">
-<label>صورة المنتج من موبايلك</label>
-<input id="pfile" type="file" accept="image/*" onchange="loadImg(this)">
-<img id="preview">
-<button class="btn save" id="saveBtn" onclick="save()">حفظ المنتج ✅</button>
-<button class="btn cancel" id="cancelBtn" onclick="resetForm()">إلغاء التعديل</button>
+<div class="card" id="loginBox">
+<h2>دخول الأدمن</h2>
+<input type="password" id="pass" placeholder="كلمة السر">
+<button onclick="login()">دخول</button>
+<p class="msg"><a href="index.html">رجوع للموقع</a></p>
 </div>
 
-<div class="box"><h2>📦 منتجاتك (<span id="total">0</span>)</h2><div id="list"></div></div>
-<button class="btn reset" onclick="restore()">↩️ رجوع للمنتجات الأصلية</button>
+<div id="panel">
+<div class="card">
+<h2 id="formTitle">➕ إضافة منتج</h2>
+<input id="name" placeholder="اسم المنتج">
+<select id="cat">
+<option value="women">👗 حريمي</option>
+<option value="men">👕 رجالي</option>
+<option value="jeans">👖 جينز</option>
+</select>
+<input id="price" type="number" placeholder="السعر">
+<input id="old" type="number" placeholder="السعر قبل الخصم (اختياري)">
+<input id="imgUrl" placeholder="رابط صورة (أو اختار صورة من الموبايل)">
+<input id="imgFile" type="file" accept="image/*" onchange="readImg(this)">
+<img id="preview">
+<button class="gold" onclick="saveProduct()">حفظ المنتج ☁️</button>
+<button onclick="resetForm()" style="background:#8a7760">إلغاء التعديل</button>
+<p class="msg" id="status"></p>
+</div>
+
+<div class="card">
+<h2>المنتجات الحالية</h2>
+<div id="list"><p class="msg">جاري التحميل...</p></div>
+</div>
 </div>
 </div>
 
 <script>
 const PASS="1234";
-const el=id=>document.getElementById(id);
-let DEFAULTS=[
+const DB="https://firestore.googleapis.com/v1/projects/black-logic-c95fd/databases/(default)/documents/clothes_products/main";
+const DEFAULTS=[
 {name:"فستان صيفي",cat:"women",price:850,old:1100,img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600"},
 {name:"بلوزة أنيقة",cat:"women",price:520,img:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600"},
 {name:"تيشيرت قطن",cat:"men",price:350,old:450,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"},
@@ -79,63 +73,126 @@ let DEFAULTS=[
 {name:"بنطلون جينز",cat:"jeans",price:750,old:950,img:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=600"},
 {name:"جينز سليم",cat:"jeans",price:680,img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600"}
 ];
-let products;
-try{products=JSON.parse(localStorage.getItem('clothes_products'))||DEFAULTS;}catch(e){products=DEFAULTS;}
-let imgData="",editIndex=-1;
+let products=DEFAULTS;
+let editIndex=-1;
+let uploadedImg="";
+const el=id=>document.getElementById(id);
 const CAT={women:"حريمي",men:"رجالي",jeans:"جينز"};
-const fmt=n=>n.toLocaleString('en-US');
 
 function login(){
-if(el('pass').value!==PASS)return alert('كلمة السر غلط ❌');
-el('lock').style.display='none';el('panel').style.display='block';draw();}
+if(el('pass').value!==PASS)return alert('كلمة السر غلط');
+el('loginBox').style.display='none';
+el('panel').style.display='block';
+loadCloud();
+}
+
+async function loadCloud(){
+try{
+let r=await fetch(DB);
+let d=await r.json();
+if(d.fields&&d.fields.data&&d.fields.data.stringValue){
+let sv=JSON.parse(d.fields.data.stringValue);
+if(sv.length)products=sv;
+}
+}catch(e){}
+draw();
+}
+
+async function persist(){
+el('status').innerText='جاري الحفظ على السحابة...';
+try{
+let r=await fetch(DB,{
+method:'PATCH',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({fields:{data:{stringValue:JSON.stringify(products)}}})
+});
+if(!r.ok)throw 0;
+el('status').innerText='اتحفظ وظهر على الموقع ✅';
+}catch(e){
+el('status').innerText='الحفظ فشل، الصورة كبيرة أو النت ضعيف ❌';
+alert('الحفظ فشل، جرب صورة أصغر');
+}
+}
+
 function draw(){
-el('total').innerText=products.length;
-el('list').innerHTML=products.map((p,i)=>`<div class="item">
-<img src="${p.img}"><div class="info"><b>${p.name}</b>
-<span>${CAT[p.cat]} | ${fmt(p.price)} جنيه</span></div>
-<div class="act"><button class="edit" onclick="edit(${i})">✏️ تعديل</button>
-<button class="del" onclick="del(${i})">🗑️ مسح</button></div></div>`).join('');}
-function loadImg(input){
-let f=input.files[0];if(!f)return;
-let r=new FileReader();
-r.onload=e=>{let im=new Image();im.onload=()=>{
-let c=document.createElement('canvas');
-let scale=Math.min(1,700/im.width);
-c.width=im.width*scale;c.height=im.height*scale;
-c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-imgData=c.toDataURL('image/jpeg',0.75);
-el('preview').src=imgData;el('preview').style.display='block';};
-im.src=e.target.result;};
-r.readAsDataURL(f);}
-function save(){
-let nm=el('pname').value.trim(),pr=el('pprice').value;
-if(!nm||!pr)return alert('اكتب الاسم والسعر');
-let p={name:nm,cat:el('pcat').value,price:+pr,
-img:imgData||(editIndex>-1?products[editIndex].img:'https://images.unsplash.com/photo-1445205170230-053b83016050?w=600')};
-if(el('pold').value)p.old=+el('pold').value;
-if(editIndex>-1)products[editIndex]=p;else products.unshift(p);
-persist();resetForm();draw();alert('اتحفظ ✅ افتح الموقع وشوفه');}
-function edit(i){let p=products[i];editIndex=i;
-el('pname').value=p.name;el('pcat').value=p.cat;
-el('pprice').value=p.price;el('pold').value=p.old||'';
-imgData='';el('preview').src=p.img;el('preview').style.display='block';
-el('formTitle').innerText='✏️ تعديل: '+p.name;
-el('saveBtn').innerText='حفظ التعديل ✅';
-el('cancelBtn').style.display='block';
-window.scrollTo({top:0,behavior:'smooth'});}
-function del(i){if(!confirm('تمسح '+products[i].name+'؟'))return;
-products.splice(i,1);persist();draw();}
-function resetForm(){editIndex=-1;imgData='';
-el('pname').value=el('pprice').value=el('pold').value=el('pfile').value='';
+el('list').innerHTML=products.map((p,i)=>`
+<div class="item">
+<img src="${p.img}">
+<div><b>${p.name}</b><br>${CAT[p.cat]||''} | ${p.price} جنيه</div>
+<button style="background:#a97c50" onclick="editProduct(${i})">تعديل</button>
+<button onclick="deleteProduct(${i})">حذف</button>
+</div>`).join('');
+}
+
+function readImg(input){
+let file=input.files[0];
+if(!file)return;
+let reader=new FileReader();
+reader.onload=function(e){
+let img=new Image();
+img.onload=function(){
+let canvas=document.createElement('canvas');
+let scale=Math.min(1,600/img.width);
+canvas.width=img.width*scale;
+canvas.height=img.height*scale;
+canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+uploadedImg=canvas.toDataURL('image/jpeg',0.65);
+el('preview').src=uploadedImg;
+el('preview').style.display='block';
+};
+img.src=e.target.result;
+};
+reader.readAsDataURL(file);
+}
+
+async function saveProduct(){
+let name=el('name').value.trim();
+let price=Number(el('price').value);
+let old=Number(el('old').value)||0;
+let img=uploadedImg||el('imgUrl').value.trim();
+if(!name||!price||!img)return alert('اكتب الاسم والسعر واختار صورة');
+let p={name:name,cat:el('cat').value,price:price,img:img};
+if(old>p.price)p.old=old;
+if(editIndex>=0)products[editIndex]=p;
+else products.unshift(p);
+draw();
+await persist();
+resetForm();
+}
+
+function editProduct(i){
+let p=products[i];
+editIndex=i;
+el('formTitle').innerText='✏️ تعديل منتج';
+el('name').value=p.name;
+el('cat').value=p.cat;
+el('price').value=p.price;
+el('old').value=p.old||'';
+uploadedImg=p.img.startsWith('data:')?p.img:'';
+el('imgUrl').value=p.img.startsWith('data:')?'':p.img;
+el('preview').src=p.img;
+el('preview').style.display='block';
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+async function deleteProduct(i){
+if(!confirm('تحذف المنتج ده؟'))return;
+products.splice(i,1);
+draw();
+await persist();
+}
+
+function resetForm(){
+editIndex=-1;
+uploadedImg="";
+el('formTitle').innerText='➕ إضافة منتج';
+el('name').value='';
+el('price').value='';
+el('old').value='';
+el('imgUrl').value='';
+el('imgFile').value='';
 el('preview').style.display='none';
-el('formTitle').innerText='➕ إضافة منتج جديد';
-el('saveBtn').innerText='حفظ المنتج ✅';
-el('cancelBtn').style.display='none';}
-function persist(){
-try{localStorage.setItem('clothes_products',JSON.stringify(products));}
-catch(e){alert('مساحة التخزين مليانة، امسح منتجات قديمة');}}
-function restore(){if(!confirm('ترجع للمنتجات الأصلية؟'))return;
-products=JSON.parse(JSON.stringify(DEFAULTS));persist();draw();}
+}
 </script>
 </body>
 </html>
