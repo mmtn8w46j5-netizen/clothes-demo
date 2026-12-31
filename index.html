@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VESTA | Technical Jackets</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#ece9e2;color:#111;overflow-x:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 34px;letter-spacing:3px;font-size:13px}
+.logo{font-size:20px;font-weight:bold;letter-spacing:6px}
+nav{display:flex;gap:28px}
+nav a{color:#111;text-decoration:none}
+nav a.on{border-bottom:2px solid #111;padding-bottom:4px}
+.bag{background:#111;color:#fff;border:0;padding:10px 18px;border-radius:20px;cursor:pointer;letter-spacing:1px}
+.stage{position:relative;max-width:1250px;margin:auto;min-height:640px;padding:20px 34px}
+.rail{position:absolute;top:70px;left:4%;width:62%;height:2px;background:#111;transform:rotate(16deg);transform-origin:left}
+.jackets{position:absolute;top:40px;left:5%;width:60%;height:560px}
+.jacket{position:absolute;transition:all .7s ease;cursor:pointer}
+.jacket img{width:100%;height:100%;object-fit:cover;filter:drop-shadow(0 25px 25px rgba(0,0,0,.25))}
+.card{position:absolute;top:90px;right:34px;width:300px;background:#f7f5f0;border:1px solid #d8d2c6;padding:26px;box-shadow:0 20px 40px rgba(0,0,0,.08)}
+.card small{letter-spacing:3px;color:#777;font-size:11px}
+.card h1{font-size:34px;line-height:1.05;margin:12px 0;letter-spacing:1px}
+.price{float:right;font-size:18px;font-weight:bold}
+.card p{color:#555;font-size:14px;line-height:1.7;clear:both}
+.specs{margin:18px 0;font-size:12px;letter-spacing:1px;line-height:2;color:#333;border-top:1px solid #ddd;border-bottom:1px solid #ddd;padding:10px 0}
+.sizes{display:flex;gap:8px;margin:14px 0}
+.sizes button{flex:1;padding:11px;background:#fff;border:1px solid #ccc;cursor:pointer}
+.sizes button.on{background:#111;color:#fff}
+.add{width:100%;background:#111;color:#fff;border:0;padding:16px;font-size:14px;letter-spacing:2px;cursor:pointer}
+.controls{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center}
+.controls button{width:48px;height:48px;border-radius:50%;border:1px solid #111;background:transparent;font-size:20px;cursor:pointer}
+.controls button:hover{background:#111;color:#fff}
+.dots{display:flex;gap:7px}
+.dot{width:8px;height:8px;border-radius:50%;background:#bbb}
+.dot.on{background:#111;transform:scale(1.4)}
+.hint{text-align:center;color:#888;font-size:12px;letter-spacing:2px;padding-bottom:28px}
+@media(max-width:820px){
+nav{display:none}
+.stage{min-height:auto;padding:10px 18px 90px}
+.rail{width:88%;top:55px}
+.jackets{position:relative;left:0;width:100%;height:430px}
+.card{position:relative;top:0;right:0;width:100%;margin-top:10px}
+.controls{bottom:18px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">VESTA</div>
+<nav>
+<a href="#" class="on">JACKETS</a><a href="#">OUTERWEAR</a>
+<a href="#">ESSENTIALS</a><a href="#">STUDIO</a>
+</nav>
+<button class="bag" onclick="checkout()">BAG (<span id="count">0</span>)</button>
+</header>
+
+<section class="stage" id="stage">
+<div class="rail"></div>
+<div class="jackets" id="jackets"></div>
+<aside class="card">
+<small>TECHNICAL JACKET</small>
+<span class="price" id="price"></span>
+<h1 id="title"></h1>
+<p id="desc"></p>
+<div class="specs" id="specs"></div>
+<small>SELECT SIZE</small>
+<div class="sizes" id="sizes"></div>
+<button class="add" onclick="addBag()">ADD TO BAG</button>
+</aside>
+<div class="controls">
+<button onclick="move(-1)">←</button>
+<div class="dots" id="dots"></div>
+<button onclick="move(1)">→</button>
+</div>
+</section>
+<div class="hint">SCROLL OR SWIPE TO EXPLORE</div>
+
+<script>
+const items=[
+{name:"AIR BOMBER",price:1890,desc:"Lightweight water-resistant shell with ribbed trims and a relaxed everyday fit.",specs:"SHELL: NYLON<br>FIT: RELAXED<br>FINISH: MATTE",img:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=700"},
+{name:"DARK BOMBER",price:2400,desc:"Deep black bomber with a structured collar and warm insulated lining.",specs:"SHELL: TECHNICAL TWILL<br>FIT: STRUCTURED<br>FINISH: BLACK",img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700"},
+{name:"CHALK BOMBER",price:1950,desc:"Clean off-white jacket made for bright minimal street looks.",specs:"SHELL: COTTON BLEND<br>FIT: REGULAR<br>FINISH: CHALK",img:"https://images.unsplash.com/photo-1520975954732-35dd22299614?w=700"},
+{name:"SAGE BOMBER",price:2100,desc:"Soft sage tone with utility pockets and an all-weather outer shell.",specs:"SHELL: RIPSTOP<br>FIT: RELAXED<br>FINISH: SAGE",img:"https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=700"},
+{name:"SLATE BOMBER",price:2250,desc:"Cool slate grey, sharp silhouette, built for the city.",specs:"SHELL: NYLON<br>FIT: SLIM<br>FINISH: SLATE",img:"https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=700"}
+];
+let cur=0,size="M",bag=[];
+const fmt=n=>n.toLocaleString('en-US')+" EGP";
+function draw(){
+jackets.innerHTML=items.map((x,i)=>{
+let d=(i-cur+items.length)%items.length;
+let w=430-d*62,left=d*105,top=d*48,z=20-d,op=d>4?0:1-d*.13;
+return `<div class="jacket" onclick="go(${i})" style="width:${w}px;height:${w*1.12}px;left:${left}px;top:${top}px;z-index:${z};opacity:${op}">
+<img src="${x.img}"></div>`;}).join('');
+let x=items[cur];
+title.innerText=x.name;price.innerText=fmt(x.price);
+desc.innerText=x.desc;specs.innerHTML=x.specs;
+dots.innerHTML=items.map((_,i)=>`<span class="dot ${i===cur?'on':''}"></span>`).join('');
+sizes.innerHTML=["S","M","L","XL"].map(s=>`<button class="${s===size?'on':''}" onclick="size='${s}';draw()">${s}</button>`).join('');
+}
+function go(i){cur=i;draw();}
+function move(d){cur=(cur+d+items.length)%items.length;draw();}
+function addBag(){bag.push(items[cur].name+" / "+size);count.innerText=bag.length;alert("Added to bag ✅");}
+function checkout(){
+if(!bag.length)return alert("Your bag is empty");
+let total=bag.length;
+window.open("https://wa.me/201000000000?text="+encodeURIComponent("New order from VESTA:\n"+bag.join("\n")));
+}
+let lock=false;
+addEventListener('wheel',e=>{
+if(lock||Math.abs(e.deltaY)<25)return;
+lock=true;move(e.deltaY>0?1:-1);
+setTimeout(()=>lock=false,650);
+},{passive:true});
+let tx=0;
+stage.addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+stage.addEventListener('touchend',e=>{
+let d=e.changedTouches[0].clientX-tx;
+if(Math.abs(d)>45)move(d<0?1:-1);
+});
+addEventListener('keydown',e=>{
+if(e.key==="ArrowRight")move(1);
+if(e.key==="ArrowLeft")move(-1);
+});
+draw();
+</script>
+</body>
+</html>
